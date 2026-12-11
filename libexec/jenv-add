@@ -19,10 +19,17 @@ fi
 
 # Provide jenv completions
 if [ "$1" = "--complete" ]; then
-  for d in ${!#}*; do
-    [[ -d "$d" ]] && echo "$d/"
+  shift
+  prefix=
+  if [ "$#" -gt 0 ]; then
+    prefix="${!#}"
+  fi
+  for d in "$prefix"*; do
+    if [[ -d "$d" ]]; then
+      printf '%s/\n' "$d"
+    fi
   done
-  exit
+  exit 0
 fi
 
 version_added=false
