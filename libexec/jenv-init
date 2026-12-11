@@ -117,9 +117,9 @@ fi
 
 echo "jenv refresh-plugins"
 
-for script in $(jenv-hooks init $shell); do
+while IFS= read -r script; do
   echo "source \"$script\""
-done
+done < <(jenv-hooks init "$shell")
 
 commands=(`jenv-commands --sh`)
 case "$shell" in
