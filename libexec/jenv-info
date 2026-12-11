@@ -35,10 +35,10 @@ fi
 JENV_COMMAND_PATH="$(jenv-which "$JENV_COMMAND")"
 JENV_BIN_PATH="${JENV_COMMAND_PATH%/*}"
 
-for script in $(jenv-hooks exec); do
+while IFS= read -r script; do
   # shellcheck source=/dev/null
   source "$script"
-done
+done < <(jenv-hooks exec)
 
 shift 1
 

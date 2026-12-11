@@ -43,10 +43,9 @@ fi
 JENV_COMMAND_PATH="$(jenv-which "$JENV_COMMAND")"
 JENV_BIN_PATH="${JENV_COMMAND_PATH%/*}"
 
-for script in $(jenv-hooks exec); do
-
-source "$script"
-done
+while IFS= read -r script; do
+  source "$script"
+done < <(jenv-hooks exec)
 
 shift 1
 if [ "$JENV_VERSION" != "system" ]; then

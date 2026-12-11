@@ -68,9 +68,9 @@ else
   
 fi
 
-for script in $(jenv-hooks which); do
+while IFS= read -r script; do
   source "$script"
-done
+done < <(jenv-hooks which)
 
 if [ -x "$JENV_COMMAND_PATH" ]; then
   echo "$JENV_COMMAND_PATH"

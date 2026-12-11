@@ -20,7 +20,7 @@ if [ -z "$JENV_COMMAND" ]; then
 fi
 
 shell="$2"
-if [ -z $shell ]; then
+if [ -z "$shell" ]; then
   shell="bash"
 fi
 
@@ -32,7 +32,7 @@ resolve_link() {
 
 realpath() {
   local cwd="$(pwd)"
-  local base="$(basename $1)"
+  local base="$(basename "$1")"
   local path="$1"
 
   while [ -n "$path" ]; do
@@ -46,22 +46,24 @@ realpath() {
 }
 
 shopt -s nullglob
-for path in ${JENV_HOOK_PATH//:/$'\n'}; do
+IFS=: read -r -a hook_paths <<< "$JENV_HOOK_PATH"
+for path in "${hook_paths[@]}"; do
+  [ -n "$path" ] || continue
 
   case "$shell" in
   bash )
-    for script in $path/"$JENV_COMMAND"/*.bash; do
-    echo $(realpath "$script")
+    for script in "$path/$JENV_COMMAND"/*.bash; do
+      realpath "$script"
     done
     ;;
   zsh )
-    for script in $path/"$JENV_COMMAND"/*.zsh; do
-    echo $(realpath "$script")
+    for script in "$path/$JENV_COMMAND"/*.zsh; do
+      realpath "$script"
     done 
     ;;
   fish )
-    for script in $path/"$JENV_COMMAND"/*.fish; do
-    echo $(realpath "$script")
+    for script in "$path/$JENV_COMMAND"/*.fish; do
+      realpath "$script"
     done
     ;;
 esac

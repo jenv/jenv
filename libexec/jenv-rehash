@@ -198,9 +198,9 @@ make_shims ../versions/*/bin/*
 cd "$OLDPWD"
 
 # Allow plugins to register shims.
-for script in $(jenv-hooks rehash); do
+while IFS= read -r script; do
   source "$script"
-done
+done < <(jenv-hooks rehash)
 
 # Change back to the shims directory to install the registered shims
 # and remove stale shims.
