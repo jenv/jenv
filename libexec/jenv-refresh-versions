@@ -16,8 +16,8 @@ for path in "${JENV_ROOT}/versions/"*; do
       aliasname=$(basename "$path")
       if test "${JENV_ROOT}/$aliasname.time" -ot "$path/bin/java"; then
            realpath="$(resolve_link "$path")"
-           jenv remove $aliasname >> /dev/null 
-           newalias=$(jenv add $realpath) 
+           jenv remove "$aliasname" >> /dev/null 
+           newalias=$(jenv add "$realpath") 
            newalias=${newalias%added}
            echo  "$aliasname has been replaced by $newalias"
       fi   
